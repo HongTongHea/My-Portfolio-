@@ -1,91 +1,146 @@
-import React from "react";
-import { FaGithub, FaFacebook, FaTelegram, FaEnvelope, FaBehance } from "react-icons/fa";
+/* eslint-disable no-unused-vars */
+import React, { useState } from "react";
+import { FaGithub, FaFacebook, FaTelegram, FaBehance, FaPaperPlane } from "react-icons/fa";
 
 export function Contact({ darkMode }) {
+  const [form, setForm] = useState({ name: "", telegram: "", message: "" });
+  const [isSending, setIsSending] = useState(false);
+
+  const socials = [
+    { href: "https://www.facebook.com/share/1Fghx7gEcY/", icon: FaFacebook, label: "Facebook" },
+    { href: "https://github.com/HongTongHea", icon: FaGithub, label: "GitHub" },
+    { href: "https://t.me/Tonghear", icon: FaTelegram, label: "Telegram" },
+    { href: "https://www.behance.net/tonghearhong1", icon: FaBehance, label: "Behance" },
+  ];
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if (!form.name || !form.telegram || !form.message) {
+      alert("Please fill all fields");
+      return;
+    }
+
+    setIsSending(true);
+
+    const text = `👋Hello Tong Hea!
+
+Name: ${form.name}
+Telegram: ${form.telegram}
+
+Message:
+${form.message}`;
+
+    const telegramUrl = `https://t.me/Tonghear?text=${encodeURIComponent(text)}`;
+    window.open(telegramUrl, "_blank");
+
+    setTimeout(() => setIsSending(false), 1000);
+  };
+
+  const inputClasses = `w-full px-4 py-3 rounded-xl border outline-none transition-colors duration-200 ${darkMode
+    ? "bg-gray-800/60 border-gray-700 text-white placeholder-gray-500 focus:border-indigo-400 focus:bg-gray-800"
+    : "bg-gray-50 border-gray-200 text-gray-900 placeholder-gray-400 focus:border-indigo-500 focus:bg-white"
+    } focus:ring-2 ${darkMode ? "focus:ring-indigo-400/20" : "focus:ring-indigo-500/10"}`;
+
+  const labelClasses = `block mb-2 text-sm font-medium ${darkMode ? "text-gray-300" : "text-gray-700"}`;
+
   return (
-    <div
-      id="contact"
-      className={`py-24 ${darkMode ? "bg-gray-900/95" : "bg-white"}`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2
-          className={`text-3xl sm:text3xl font-bold  text-center md:text-left mb-16 ${darkMode ? "text-white" : "text-gray-900"
-            }`}
-        >
-          Contact Me
-        </h2>
-        <div className="text-center mb-16">
-          <h2
-            className={`text-3xl font-bold mb-4 ${darkMode ? "text-white" : "text-gray-900"
-              }`}
-          >
+    <section id="contact" className={`py-20 ${darkMode ? "bg-gray-900" : "bg-gray-50"}`}>
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Heading */}
+        <div className="text-center mb-14">
+          <h2 className={`text-3xl sm:text-4xl font-bold mb-3 ${darkMode ? "text-white" : "text-gray-900"}`}>
             Let's Work Together
           </h2>
-          <p
-            className={`text-xl ${darkMode ? "text-gray-300" : "text-gray-600"
-              }`}
-          >
+          <p className={`text-lg ${darkMode ? "text-gray-400" : "text-gray-600"}`}>
             Get in touch to start your next project
           </p>
         </div>
-        <div className="flex justify-center gap-6">
-          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4">
 
-            {/* <a
-              href="mailto:hongtonghea@gmail.com"
-              className={`flex items-center gap-2 ${darkMode
-                ? "text-gray-300 hover:text-white"
-                : "text-gray-600 hover:text-indigo-600"
-                } transition-colors`}
-            >
-              <FaEnvelope size={24} />
-              <span>Email</span>
-            </a> */}
+        {/* Social links */}
+        <div className="flex flex-wrap justify-center gap-3 mb-14">
+          {socials.map(({ href, icon: Icon, label }) => (
             <a
-              href="https://www.facebook.com/share/1Fghx7gEcY/"
-              className={`flex items-center gap-2 ${darkMode
-                ? "text-gray-300 hover:text-white"
-                : "text-gray-600 hover:text-indigo-600"
-                } transition-colors`}
-            >
-              <FaFacebook size={24} />
-              <span>Facebook</span>
-            </a>
-            <a
-              href="https://github.com/HongTongHea"
-              className={`flex items-center gap-2 ${darkMode
-                ? "text-gray-300 hover:text-white"
-                : "text-gray-600 hover:text-indigo-600"
-                } transition-colors`}
-            >
-              <FaGithub size={24} />
-              <span>GitHub</span>
-            </a>
-            <a
-              href="https://t.me/Tonghear"
-              className={`flex items-center gap-2 ${darkMode
-                ? "text-gray-300 hover:text-white"
-                : "text-gray-600 hover:text-indigo-600"
-                } transition-colors`}
-            >
-              <FaTelegram size={24} />
-              <span>Telegarm</span>
-            </a>
-            <a
-              href="https://www.behance.net/tonghearhong1"
+              key={label}
+              href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className={`flex items-center gap-2 ${darkMode
-                ? "text-gray-300 hover:text-white"
-                : "text-gray-600 hover:text-indigo-600"
-                } transition-colors`}
+              className={`flex items-center gap-2 px-5 py-2.5 rounded-full border text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 ${darkMode
+                ? "border-gray-700 text-gray-300 hover:text-white hover:border-indigo-400 hover:bg-gray-800"
+                : "border-gray-200 text-gray-600 hover:text-indigo-600 hover:border-indigo-300 hover:bg-white hover:shadow-sm"
+                }`}
             >
-              <FaBehance size={24} />
-              <span>Behance</span>
+              <Icon size={16} aria-label={label} />
+              <span>{label}</span>
             </a>
-          </div>
+          ))}
+        </div>
+
+        {/* Form card */}
+        <div
+          className={`rounded-2xl border p-6 sm:p-10 ${darkMode ? "bg-gray-800/40 border-gray-700" : "bg-white border-gray-100 shadow-sm"
+            }`}
+        >
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div className="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label className={labelClasses}>Name</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="Your name"
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  className={inputClasses}
+                />
+              </div>
+
+              <div>
+                <label className={labelClasses}>Telegram</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="@username"
+                  value={form.telegram}
+                  onChange={(e) => setForm({ ...form, telegram: e.target.value })}
+                  className={inputClasses}
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className={labelClasses}>Message</label>
+              <textarea
+                rows={5}
+                required
+                placeholder="Tell me about your project..."
+                value={form.message}
+                onChange={(e) => setForm({ ...form, message: e.target.value })}
+                className={`${inputClasses} resize-none`}
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={isSending}
+              className={`w-full flex items-center justify-center gap-2 py-3.5 rounded-xl font-semibold transition-all duration-200 ${isSending
+                ? "bg-gray-400 text-white cursor-not-allowed"
+                : "bg-indigo-600 hover:bg-indigo-700 text-white hover:shadow-lg hover:shadow-indigo-600/20 active:scale-[0.99]"
+                }`}
+            >
+              <FaPaperPlane size={14} className={isSending ? "" : "-rotate-12"} />
+              {isSending ? "Opening Telegram..." : "Send to Telegram"}
+            </button>
+          </form>
+        </div>
+
+        {/* Footer */}
+        <div className="text-center mt-12">
+          <p className={`text-sm ${darkMode ? "text-gray-500" : "text-gray-400"}`}>
+            &copy; {new Date().getFullYear()} Hong Tong Hea. All rights reserved.
+          </p>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
