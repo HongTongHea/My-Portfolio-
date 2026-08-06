@@ -7,15 +7,15 @@ const EDUCATION = [
     detail: "Graduated from Wat Svay High School, Siem Reap.",
   },
   {
-    year: "2023",
+    year: "2023 · Computer Training Course",
     detail: "Completed Computer Training Course at Baktouk IT.",
   },
   {
-    year: "2024",
+    year: "2024 · Junior Web Developer",
     detail: "Graduated from Build Bright Short Course, Junior Web Developer.",
   },
   {
-    year: "2025",
+    year: "2025 · Graphic Design Training",
     detail: "3-month training at EOT, Graphic Design.",
   },
   {
