@@ -27,6 +27,27 @@ export function Hero({ darkMode }) {
     document.body.removeChild(link);
   };
 
+  function SectionHeading({ darkMode, eyebrow, title, subtitle, action }) {
+    return (
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 mb-10">
+        <div>
+          <p className={`text-xs font-semibold tracking-[0.16em] uppercase mb-2 ${darkMode ? "text-indigo-400" : "text-indigo-600"}`}>
+            {eyebrow}
+          </p>
+          <h2 className={`text-2xl sm:text-3xl font-bold ${darkMode ? "text-white" : "text-gray-900"}`}>
+            {title}
+          </h2>
+          {subtitle && (
+            <p className={`mt-2 max-w-xl text-sm ${darkMode ? "text-gray-400" : "text-gray-500"}`}>
+              {subtitle}
+            </p>
+          )}
+        </div>
+        {action}
+      </div>
+    );
+  }
+
   return (
     <div className="relative overflow-hidden" id="hero">
       <div className="max-w-7xl mx-auto sm:px-8 sm:pt-28 sm:pb-24 sm:mb-24 sm:mt-20 relative z-10">

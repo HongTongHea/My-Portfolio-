@@ -90,28 +90,28 @@ function Timeline({ items, darkMode }) {
   );
 }
 
-// eslint-disable-next-line no-unused-vars
-function SectionHeading({ icon: Icon, title, darkMode }) {
+
+function SectionHeading({ darkMode, eyebrow, title, subtitle, action }) {
   return (
-    <div className="flex items-center gap-2.5 mb-2">
-      <span
-        className={`flex items-center justify-center w-8 h-8 rounded-lg ${darkMode ? "bg-transparent" : "bg-indigo-50"
-          }`}
-      >
-        <Icon
-          size={16}
-          className={darkMode ? "text-indigo-400" : "text-indigo-600"}
-        />
-      </span>
-      <h2
-        className={`text-lg font-bold ${darkMode ? "text-white" : "text-gray-900"
-          }`}
-      >
-        {title}
-      </h2>
+    <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 mb-10">
+      <div>
+        <p className={`text-xs font-semibold tracking-[0.16em] uppercase mb-2 ${darkMode ? "text-indigo-400" : "text-indigo-600"}`}>
+          {eyebrow}
+        </p>
+        <h2 className={`text-2xl sm:text-3xl font-bold ${darkMode ? "text-white" : "text-gray-900"}`}>
+          {title}
+        </h2>
+        {subtitle && (
+          <p className={`mt-2 max-w-xl text-sm ${darkMode ? "text-gray-400" : "text-gray-500"}`}>
+            {subtitle}
+          </p>
+        )}
+      </div>
+      {action}
     </div>
   );
 }
+
 
 export function About({ darkMode }) {
   return (
@@ -119,21 +119,11 @@ export function About({ darkMode }) {
       {/* Background */}
       <div className="max-w-7xl mx-auto px-6 sm:px-8 pt-24 mt-16 pb-24 relative z-10">
         {/* Header */}
-        <p
-          className={`text-sm font-medium tracking-wide uppercase mb-3 ${darkMode ? "text-indigo-400" : "text-indigo-600"
-            }`}
-        >
-          Get to know me
-        </p>
-        <h1
-          className={`text-3xl sm:text-4xl font-bold tracking-tight mb-8 ${darkMode ? "text-white" : "text-gray-900"
-            }`}
-        >
-          About{" "}
-          <span className="bg-gradient-to-r from-indigo-600 to-purple-500 bg-clip-text text-transparent">
-            Me
-          </span>
-        </h1>
+        <SectionHeading
+          darkMode={darkMode}
+          eyebrow="Get to know me"
+          title="About Me"
+        />
 
         {/* Intro */}
         <div className="space-y-5 max-w-6xl">
