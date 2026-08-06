@@ -19,8 +19,8 @@ const EDUCATION = [
     detail: "3-month training at EOT, Graphic Design.",
   },
   {
-    year: "2022–2026",
-    detail: "Bachelor's degree in IT, Build Bright University.",
+    year: "2023–2026",
+    detail: "Graduated with a Bachelor's degree in IT, Build Bright University.",
   },
 ];
 
