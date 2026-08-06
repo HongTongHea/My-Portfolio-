@@ -117,7 +117,7 @@ export function About({ darkMode }) {
   return (
     <div className="relative overflow-hidden" id="about">
       {/* Background */}
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 pt-20 pb-24 relative z-10">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 pt-24 mt-16 pb-24 relative z-10">
         {/* Header */}
         <p
           className={`text-sm font-medium tracking-wide uppercase mb-3 ${darkMode ? "text-indigo-400" : "text-indigo-600"

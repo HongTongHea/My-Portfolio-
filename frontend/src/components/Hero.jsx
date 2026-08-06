@@ -29,7 +29,7 @@ export function Hero({ darkMode }) {
 
   return (
     <div className="relative overflow-hidden" id="hero">
-      <div className="max-w-7xl mx-auto sm:px-8 pt-28 pb-24 relative z-10">
+      <div className="max-w-7xl mx-auto sm:px-8 sm:pt-28 sm:pb-24 sm:mb-24 sm:mt-20 relative z-10">
         {/* Eyebrow row */}
         <div className="flex items-center justify-center gap-3 mb-14">
           <span
