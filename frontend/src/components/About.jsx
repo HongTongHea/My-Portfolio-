@@ -1,169 +1,177 @@
 import React from "react";
-import { ArrowRight, BookOpen } from "lucide-react";
-import { FaGithub, FaFacebook, FaLinkedin } from "react-icons/fa";
+import { GraduationCap, Briefcase } from "lucide-react";
+
+const EDUCATION = [
+  {
+    year: "2022 · Diploma",
+    detail: "Graduated from Wat Svay High School, Siem Reap.",
+  },
+  {
+    year: "2023",
+    detail: "Completed Computer Training Course at Baktouk IT.",
+  },
+  {
+    year: "2024",
+    detail: "Graduated from Build Bright Short Course, Junior Web Developer.",
+  },
+  {
+    year: "2025",
+    detail: "3-month training at EOT, Graphic Design.",
+  },
+  {
+    year: "2022–2026",
+    detail: "Bachelor's degree in IT, Build Bright University.",
+  },
+];
+
+const EXPERIENCE = [
+  {
+    year: "2025 · Graphic Designer",
+    detail: "6-month role as a Graphic Designer at EOT.",
+    responsibilities: [
+      "Designed poster products for the company.",
+      "Designed poster artwork for social media.",
+    ],
+  },
+];
+
+function Timeline({ items, darkMode }) {
+  return (
+    <div className="mt-6">
+      {items.map((item, index) => (
+        <div key={index} className="relative pl-10 pb-8 last:pb-0">
+          {/* Connecting line */}
+          {index !== items.length - 1 && (
+            <span
+              className={`absolute left-[15px] top-8 bottom-0 w-px ${darkMode ? "bg-gray-700" : "bg-gray-200"
+                }`}
+            />
+          )}
+          {/* Node */}
+          <span
+            className={`absolute left-0 top-0 flex items-center justify-center w-8 h-8 rounded-full ring-4 ${darkMode
+              ? "bg-gray-800 ring-gray-900"
+              : "bg-indigo-50 ring-white"
+              }`}
+          >
+            <span className="w-2 h-2 rounded-full bg-gradient-to-br from-indigo-600 to-purple-500" />
+          </span>
+
+          <p
+            className={`text-sm font-semibold tracking-wide ${darkMode ? "text-indigo-400" : "text-indigo-600"
+              }`}
+          >
+            {item.year}
+          </p>
+          <p
+            className={`mt-1 leading-relaxed ${darkMode ? "text-gray-300" : "text-gray-700"
+              }`}
+          >
+            {item.detail}
+          </p>
+
+          {item.responsibilities && (
+            <ul className="mt-3 space-y-1.5">
+              {item.responsibilities.map((responsibility, i) => (
+                <li
+                  key={i}
+                  className={`flex items-start gap-2 text-sm ${darkMode ? "text-gray-400" : "text-gray-500"
+                    }`}
+                >
+                  <span className="mt-2 w-1 h-1 rounded-full bg-current shrink-0" />
+                  {responsibility}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// eslint-disable-next-line no-unused-vars
+function SectionHeading({ icon: Icon, title, darkMode }) {
+  return (
+    <div className="flex items-center gap-2.5 mb-2">
+      <span
+        className={`flex items-center justify-center w-8 h-8 rounded-lg ${darkMode ? "bg-transparent" : "bg-indigo-50"
+          }`}
+      >
+        <Icon
+          size={16}
+          className={darkMode ? "text-indigo-400" : "text-indigo-600"}
+        />
+      </span>
+      <h2
+        className={`text-lg font-bold ${darkMode ? "text-white" : "text-gray-900"
+          }`}
+      >
+        {title}
+      </h2>
+    </div>
+  );
+}
 
 export function About({ darkMode }) {
   return (
     <div className="relative overflow-hidden" id="about">
-      {/* Background overlay */}
-      <div
-        className={`absolute inset-0 ${darkMode ? "bg-gray-900/95" : "bg-white/95"
-          } z-0`}
-      />
+      {/* Background */}
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 pt-20 pb-24 relative z-10">
+        {/* Header */}
+        <p
+          className={`text-sm font-medium tracking-wide uppercase mb-3 ${darkMode ? "text-indigo-400" : "text-indigo-600"
+            }`}
+        >
+          Get to know me
+        </p>
+        <h1
+          className={`text-3xl sm:text-4xl font-bold tracking-tight mb-8 ${darkMode ? "text-white" : "text-gray-900"
+            }`}
+        >
+          About{" "}
+          <span className="bg-gradient-to-r from-indigo-600 to-purple-500 bg-clip-text text-transparent">
+            Me
+          </span>
+        </h1>
 
-      {/* Main content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-24 relative z-10">
-        <div className="flex flex-col md:flex-row items-center gap-12">
-          {/* About Me Content */}
-          <div className="w-full md:w-2/3 text-center md:text-left">
-            <h1
-              className={`text-3xl sm:text3xl font-bold  ${darkMode ? "text-white" : "text-gray-900"
-                } mb-6`}
-            >
-              About Me
-            </h1>
+        {/* Intro */}
+        <div className="space-y-5 max-w-6xl">
+          <p
+            className={`text-base sm:text-lg leading-relaxed ${darkMode ? "text-gray-300" : "text-gray-600"
+              }`}
+          >
+            Passionate junior web developer and designer with expertise in
+            modern web technologies. I specialize in creating responsive,
+            user-friendly interfaces with clean, efficient code.
+          </p>
+          <p
+            className={`text-base sm:text-lg leading-relaxed ${darkMode ? "text-gray-300" : "text-gray-600"
+              }`}
+          >
+            When I'm not coding, I explore new design trends, contribute to
+            open-source projects, or recharge by hiking in nature.
+          </p>
+        </div>
 
-            <p
-              className={`text-lg sm:text-xl text-justify ${darkMode ? "text-gray-300" : "text-gray-600"
-                } mb-6`}
-            >
-              Passionate junior web developer and designer with expertise in
-              modern web technologies. I specialize in creating responsive,
-              user-friendly interfaces with clean, efficient code.
-            </p>
+        {/* Education & Work Experience */}
+        <div className="mt-14 grid sm:grid-cols-2 gap-12">
+          <div>
+            <SectionHeading
+              icon={GraduationCap}
+              title="Education & Training"
+              darkMode={darkMode}
+            />
+            <Timeline items={EDUCATION} darkMode={darkMode} />
+          </div>
 
-            <p
-              className={`text-lg sm:text-xl text-justify ${darkMode ? "text-gray-300" : "text-gray-600"
-                } mb-8`}
-            >
-              When I'm not coding, I explore new design trends, contribute to
-              open-source projects, or recharge by hiking in nature.
-            </p>
-
-            {/* Education & Training Timeline */}
-            <div className="mt-12">
-              <div className="flex items-center gap-2 mb-4">
-                <h2
-                  className={`text-xl font-bold ${darkMode ? "text-white" : "text-gray-900"
-                    }`}
-                >
-                  Education & Training
-                </h2>
-              </div>
-
-              <div className="space-y-4 mt-6 text-left">
-                {[
-                  {
-                    year: "2022 (Diploma)",
-                    detail: "Graduated from Wat Svay High School, Siem Reap.",
-                    color: "bg-blue-500",
-                  },
-                  {
-                    year: "2023",
-                    detail: "Completed Computer Training Course at Baktouk IT.",
-                    color: "bg-purple-500",
-                  },
-                  {
-                    year: "2024",
-                    detail:
-                      "Graduated from Build Bright Short Course (Junior Web Developer).",
-                    color: "bg-pink-500",
-                  },
-                  {
-                    year: "2025",
-                    detail: "3-Month Training at EOT (Graphic Design).",
-                    color: "bg-green-500",
-                  },
-                  {
-                    year: "2022–2026",
-                    detail:
-                      "Graduated from Build Bright University (Bachelor's degree IT).",
-                    color: "bg-amber-500",
-                  },
-                ].map((item, index) => (
-                  <div
-                    key={index}
-                    className={`relative pl-8 ${index < 4 ? "pb-5" : ""
-                      } border-l border-gray-200 dark:border-gray-700`}
-                  >
-                    <div
-                      className={`absolute top-0 left-0 w-3 h-3 -ml-1.5 rounded-full ${item.color}`}
-                    ></div>
-                    <p
-                      className={`font-medium ${darkMode ? "text-white" : "text-gray-800"
-                        }`}
-                    >
-                      {item.year}
-                    </p>
-                    <p
-                      className={`${darkMode ? "text-gray-300" : "text-gray-600"
-                        }`}
-                    >
-                      {item.detail}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Work Experience Timeline */}
-            <div className="mt-12">
-              <div className="flex items-center gap-2 mb-4">
-                <h2
-                  className={`text-xl font-bold ${darkMode ? "text-white" : "text-gray-900"
-                    }`}
-                >
-                  Work Experience
-                </h2>
-              </div>
-
-              <div className="space-y-4 mt-6 text-left">
-                {[
-                  {
-                    year: "2025 (Graphic Designer)",
-                    detail: "6-Month Work as a Graphic Designer at EOT.",
-                    color: "bg-teal-500",
-                    responsibilities: [
-                      "Designed Poster Products for Company.",
-                      "Designed Poster Artwork for Social Media.",
-                    ],
-                  },
-                ].map((item, index) => (
-                  <div
-                    key={index}
-                    className={`relative pl-8 ${index < 2 ? "pb-5" : ""
-                      } border-l border-gray-200 dark:border-gray-700`}
-                  >
-                    <div
-                      className={`absolute top-0 left-0 w-3 h-3 -ml-1.5 rounded-full ${item.color}`}
-                    ></div>
-                    <p
-                      className={`font-medium ${darkMode ? "text-white" : "text-gray-800"
-                        }`}
-                    >
-                      {item.year}
-                    </p>
-                    <p
-                      className={`${darkMode ? "text-gray-300" : "text-gray-600"
-                        }`}
-                    >
-                      {item.detail}
-                    </p>
-                    <ul className="mt-2 ml-4 list-disc">
-                      {item.responsibilities.map((responsibility, i) => (
-                        <li
-                          key={i}
-                          className={`text-sm ${darkMode ? "text-gray-400" : "text-gray-500"
-                            }`}
-                        >
-                          {responsibility}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </div>
+          <div>
+            <SectionHeading
+              icon={Briefcase}
+              title="Work Experience"
+              darkMode={darkMode}
+            />
+            <Timeline items={EXPERIENCE} darkMode={darkMode} />
           </div>
         </div>
       </div>

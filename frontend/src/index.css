@@ -5,3 +5,16 @@
 body {
   @apply font-sans;
 }
+
+@layer base {
+  body {
+    background-color: var(--bg-light);
+    background-image: radial-gradient(var(--dot-light) 1px, transparent 1px);
+    background-size: 22px 22px;
+    background-attachment: fixed;
+  }
+  body.dark {
+    background-color: var(--bg-dark);
+    background-image: radial-gradient(var(--dot-dark) 1px, transparent 1px);
+  }
+}

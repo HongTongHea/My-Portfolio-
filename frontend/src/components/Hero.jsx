@@ -1,18 +1,27 @@
 import React from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
 import { TypingAnimation } from "./TypingAnimation";
-import { FaGithub, FaFacebook, FaEnvelope, FaTelegram, FaBehance } from "react-icons/fa";
+import { FaGithub, FaFacebook, FaTelegram, FaBehance } from "react-icons/fa";
 import myImage from "../assets/image/my-image.jpg";
-// Make sure to import your CV file
-import cvFile from "../assets/cv/CV Mr. Hong Tong hea.pdf"; // Update this path to your actual CV file
+import cvFile from "../assets/cv/CV Mr. Hong Tong hea.pdf";
+
+
+// Optional: for the full effect, add these once in your index.html / global CSS:
+// <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+// then swap font-sans/font-mono below for font-['Space_Grotesk'] / font-['JetBrains_Mono'] if you want the display font.
+
+const socials = [
+  { href: "https://www.facebook.com/share/1Fghx7gEcY/", label: "Facebook", icon: FaFacebook },
+  { href: "https://github.com/HongTongHea", label: "GitHub", icon: FaGithub },
+  { href: "https://t.me/Tonghear", label: "Telegram", icon: FaTelegram },
+  { href: "https://www.behance.net/tonghearhong1", label: "Behance", icon: FaBehance },
+];
 
 export function Hero({ darkMode }) {
-  // Function to handle CV download
   const handleDownloadCV = () => {
-    // Create a temporary anchor element
     const link = document.createElement("a");
     link.href = cvFile;
-    link.download = "HongTongHea_CV.pdf"; // This will be the downloaded file name
+    link.download = "HongTongHea_CV.pdf";
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -20,136 +29,124 @@ export function Hero({ darkMode }) {
 
   return (
     <div className="relative overflow-hidden" id="hero">
-      <div
-        className={`absolute inset-0 ${darkMode ? "bg-gray-900/95" : "bg-white/95"
-          } z-0`}
-      />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-24 relative z-10">
-        {/* Image Section - Now on top */}
-        <div className="flex justify-center mb-12">
-          <div className="relative w-48 h-48 sm:w-56 sm:h-56 rounded-full overflow-hidden border-2 border-white-500 shadow-lg">
-            <img
-              src={myImage}
-              alt="Profile Photo"
-              className="w-full h-full object-cover"
-            />
-            {darkMode && (
-              <div className="absolute inset-0 bg-indigo-900/20 mix-blend-multiply" />
-            )}
-          </div>
+      <div className="max-w-7xl mx-auto sm:px-8 pt-28 pb-24 relative z-10">
+        {/* Eyebrow row */}
+        <div className="flex items-center justify-center gap-3 mb-14">
+          <span
+            className={`font-mono text-[11px] tracking-[0.25em] uppercase ${darkMode ? "text-white/40" : "text-black/40"
+              }`}
+          >
+            Portfolio — 2026
+          </span>
+          <span className={`h-3 w-px ${darkMode ? "bg-white/20" : "bg-black/15"}`} />
+          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.2em] uppercase text-emerald-500">
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            </span>
+            Available for work
+          </span>
         </div>
-        <h5
-          className={`text-center mb-5 ${darkMode ? "text-white" : "text-gray-900"
-            } text-1xl font-semibold`}
-        >
-          Hello, It's Me{" "}
-          <span className="font-semibold text-indigo-600 ">Tong Hea</span>
-        </h5>
 
-        {/* Text Content - Below image */}
-        <div className="text-center">
-          <h1
-            className={`text-4xl sm:text-5xl font-bold ${darkMode ? "text-white" : "text-gray-900"
-              } mb-6`}
-          >
-            I'm a <TypingAnimation />
-          </h1>
-          <p
-            className={`text-lg sm:text-xl ${darkMode ? "text-gray-300" : "text-gray-600"
-              } max-w-2xl mx-auto mb-8`}
-          >
-            Junior web developer & Graphic, UX/UI designer creating beautiful,
-            functional digital solutions that make user experiences more
-            professional.
-            <br />
-          </p>
-          <div className="flex items-center flex-row sm:flex-row justify-center gap-4">
-            <button
-              onClick={() =>
-                document
-                  .getElementById("contact")
-                  ?.scrollIntoView({ behavior: "smooth" })
-              }
-              className="flex items-center gap-2.5 bg-gradient-to-r from-indigo-600 to-purple-500 text-white hover:opacity-90 text-sm font-medium pl-5 pr-2 py-2 rounded-full"
+        <div className="grid lg:grid-cols-[1fr_320px] gap-x-16 gap-y-10 items-center">
+          {/* Content */}
+          <div className="text-center lg:text-left">
+            <p
+              className={`text-sm font-medium tracking-wide mb-2 ${darkMode ? "text-white/60" : "text-black/60"
+                }`}
             >
-              Contact Me
-
-              <span className="size-7 rounded-full bg-white flex items-center justify-center">
-                <ArrowRight size={16} className="text-indigo-600" />
+              Hello, it&apos;s me
+            </p>
+            <h5 className={`text-2xl font-bold mb-3 ${darkMode ? "text-white" : "text-[#14171A]"}`}>
+              Tong&nbsp;Hea
+            </h5>
+            <h1
+              className={`text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.1] mb-5 ${darkMode ? "text-white" : "text-[#14171A]"
+                }`}
+            >
+              I&apos;m a{" "}
+              <span className={darkMode ? "text-[#4C8BFF]" : "text-[#2450E1]"}>
+                <TypingAnimation />
               </span>
-            </button>
-            <button
-              onClick={handleDownloadCV}
-              className={`border-2 ${darkMode
-                ? "border-white text-white hover:bg-white hover:text-gray-900"
-                : "border-gray-800 text-gray-800 hover:bg-gray-800 hover:text-white"
-                } px-6 py-2 rounded-full font-medium transition-all`}
+            </h1>
+            <p
+              className={`text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 mb-9 ${darkMode ? "text-white/60" : "text-black/60"
+                }`}
             >
-              My Resume
-            </button>
+              Junior web developer and graphic / UX–UI designer, building clean,
+              functional digital products with an eye for detail.
+            </p>
+
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-10">
+              <button
+                onClick={() =>
+                  document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })
+                }
+                className={`group inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold transition-colors ${darkMode
+                  ? "bg-[#4C8BFF] text-[#0B0F14] hover:bg-[#6E9FFF]"
+                  : "bg-[#2450E1] text-white hover:bg-[#1B3FC2]"
+                  }`}
+              >
+                Contact Me
+                <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
+              </button>
+              <button
+                onClick={handleDownloadCV}
+                className={`inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold border transition-colors ${darkMode
+                  ? "border-white/25 text-white hover:bg-white/10"
+                  : "border-black/15 text-[#14171A] hover:bg-black/5"
+                  }`}
+              >
+                <Download size={16} />
+                Resume
+              </button>
+            </div>
+
+            {/* Social links — compact icon row instead of a bulky label grid */}
+            <div className="flex items-center justify-center lg:justify-start gap-3">
+              {socials.map((social) => {
+                const { href, label } = social;
+                const Icon = social.icon;
+
+                return (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    title={label}
+                    className={`flex items-center justify-center w-10 h-10 rounded-full border transition-colors ${darkMode
+                      ? "border-white/15 text-white/70 hover:border-[#4C8BFF] hover:text-[#4C8BFF]"
+                      : "border-black/10 text-black/60 hover:border-[#2450E1] hover:text-[#2450E1]"
+                      }`}
+                  >
+                    <Icon size={16} />
+                  </a>
+                );
+              })}
+            </div>
           </div>
-          <div className="flex justify-center mt-8 mb-4">
-            <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4">
-
-              {/* <a
-                href="mailto:hongtonghea@gmail.com"
-                className={`flex items-center gap-2 ${darkMode
-                  ? "text-gray-300 hover:text-white"
-                  : "text-gray-600 hover:text-indigo-600"
-                  } transition-colors`}
-              >
-                <FaEnvelope size={24} />
-                <span>Email</span>
-              </a> */}
-              <a
-                href="https://www.facebook.com/share/1Fghx7gEcY/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`flex items-center gap-2 ${darkMode
-                  ? "text-gray-300 hover:text-white"
-                  : "text-gray-600 hover:text-indigo-600"
-                  } transition-colors`}
-              >
-                <FaFacebook size={24} />
-                <span>Facebook</span>
-              </a>
-              <a
-                href="https://github.com/HongTongHea"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`flex items-center gap-2 ${darkMode
-                  ? "text-gray-300 hover:text-white"
-                  : "text-gray-600 hover:text-indigo-600"
-                  } transition-colors`}
-              >
-                <FaGithub size={24} />
-                <span>GitHub</span>
-              </a>
-              <a
-                href="https://t.me/Tonghear"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`flex items-center gap-2 ${darkMode
-                  ? "text-gray-300 hover:text-white"
-                  : "text-gray-600 hover:text-indigo-600"
-                  } transition-colors`}
-              >
-                <FaTelegram size={24} />
-                <span>Telegarm</span>
-              </a>
-
-              <a
-                href="https://www.behance.net/tonghearhong1"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`flex items-center gap-2 ${darkMode
-                  ? "text-gray-300 hover:text-white"
-                  : "text-gray-600 hover:text-indigo-600"
-                  } transition-colors`}
-              >
-                <FaBehance size={24} />
-                <span>Behance</span>
-              </a>
+          {/* Photo with viewfinder-style corner marks — a nod to design tools */}
+          <div className="flex justify-center lg:justify-start">
+            <div className="relative w-56 h-56 sm:w-72 sm:h-72 lg:w-80 lg:h-80 mx-auto shrink-0">
+              <div className="absolute inset-3 rounded-2xl overflow-hidden">
+                <img src={myImage} alt="Portrait of Tong Hea" className="w-full h-full object-cover" />
+                {darkMode && <div className="absolute inset-0 bg-[#0B0F14]/10" />}
+              </div>
+              {/* corner brackets */}
+              {[
+                "top-0 left-0 border-t-2 border-l-2 rounded-tl-lg",
+                "top-0 right-0 border-t-2 border-r-2 rounded-tr-lg",
+                "bottom-0 left-0 border-b-2 border-l-2 rounded-bl-lg",
+                "bottom-0 right-0 border-b-2 border-r-2 rounded-br-lg",
+              ].map((pos, i) => (
+                <span
+                  key={i}
+                  className={`absolute w-6 h-6 ${pos} ${darkMode ? "border-[#4C8BFF]" : "border-[#2450E1]"
+                    }`}
+                />
+              ))}
             </div>
           </div>
         </div>

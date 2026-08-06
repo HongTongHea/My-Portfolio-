@@ -10,7 +10,7 @@ export function Navigation({
 }) {
   return (
     <nav
-      className={`px-6 md:px-12 lg:px-24 xl:px-40 py-6 flex items-center justify-between relative sticky top-0 z-50 ${darkMode ? "bg-gray-900" : "bg-white"
+      className={`max-w-7xl px-6 mx-auto md:px-12 lg:px-4 xl:px-6 py-6 flex items-center justify-between relative z-50 ${darkMode ? "bg-transparent" : "bg-transparent"
         }`}
     >
       {/* Logo */}
@@ -26,7 +26,7 @@ export function Navigation({
       {/* Desktop Navigation */}
       <div
         className={`hidden md:flex items-center rounded-full px-2 py-2 gap-2 ${darkMode
-          ? "bg-gray-800 border border-gray-700"
+          ? "bg-black/10 backdrop-blur-sm border border-gray-700"
           : "bg-zinc-50 border border-zinc-200"
           }`}
       >
@@ -117,8 +117,8 @@ export function Navigation({
         <button
           onClick={() => setDarkMode(!darkMode)}
           className={`p-2 rounded-full ${darkMode
-            ? "bg-gray-800 text-white"
-            : "bg-gray-100 text-gray-900"
+            ? "bg-gray-800 border border-gray-700 text-white"
+            : "bg-gray-100 border border-gray-300 text-gray-900"
             }`}
         >
           {darkMode ? <Sun size={18} /> : <Moon size={18} />}
@@ -154,33 +154,46 @@ export function Navigation({
         </button>
       </div>
 
-      {/* Mobile Menu Button */}
-      <button
-        onClick={() => setIsMenuOpen(!isMenuOpen)}
-        className="md:hidden flex flex-col gap-1.5"
-      >
-        <span
-          className={`block w-6 h-0.5 ${darkMode ? "bg-white" : "bg-black"
-            } transition-transform ${isMenuOpen ? "rotate-45 translate-y-2" : ""
+      <div className="flex items-center gap-3 md:hidden">
+        {/* Dark Mode Toggle (Mobile) */}
+        <button
+          onClick={() => setDarkMode(!darkMode)}
+          className={`p-2 rounded-full ${darkMode
+            ? "bg-gray-800 border border-gray-700 text-white"
+            : "bg-gray-100 border border-gray-300 text-gray-900"
             }`}
-        />
-        <span
-          className={`block w-6 h-0.5 ${darkMode ? "bg-white" : "bg-black"
-            } ${isMenuOpen ? "opacity-0" : ""}`}
-        />
-        <span
-          className={`block w-6 h-0.5 ${darkMode ? "bg-white" : "bg-black"
-            } transition-transform ${isMenuOpen ? "-rotate-45 -translate-y-2" : ""
-            }`}
-        />
-      </button>
+        >
+          {darkMode ? <Sun size={16} /> : <Moon size={16} />}
+        </button>
+
+        {/* Mobile Menu Button */}
+        <button
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          className="md:hidden flex flex-col gap-1.5"
+        >
+          <span
+            className={`block w-6 h-0.5 ${darkMode ? "bg-white" : "bg-black"
+              } transition-transform ${isMenuOpen ? "rotate-45 translate-y-2" : ""
+              }`}
+          />
+          <span
+            className={`block w-6 h-0.5 ${darkMode ? "bg-white" : "bg-black"
+              } ${isMenuOpen ? "opacity-0" : ""}`}
+          />
+          <span
+            className={`block w-6 h-0.5 ${darkMode ? "bg-white" : "bg-black"
+              } transition-transform ${isMenuOpen ? "-rotate-45 -translate-y-2" : ""
+              }`}
+          />
+        </button>
+      </div>
 
       {/* Mobile Menu */}
       {isMenuOpen && (
         <div
           className={`absolute top-full left-0 w-full flex flex-col p-5 gap-2 md:hidden z-50 ${darkMode
-            ? "bg-gray-900 border-t border-gray-700"
-            : "bg-white border-t border-zinc-200"
+            ? "bg-black/10 backdrop-blur-sm border-t border-gray-700"
+            : "bg-white/10 backdrop-blur-sm border-t border-zinc-200"
             }`}
         >
           <a

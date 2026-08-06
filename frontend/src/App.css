@@ -1,4 +1,26 @@
 /* Rotating animations */
+:root {
+  --bg-light: #F6F5F1;
+  --bg-dark: #0B0F14;
+  --dot-light: rgba(11, 15, 20, 0.08);
+  --dot-dark: rgba(255, 255, 255, 0.06);
+  --hairline-light: rgba(0, 0, 0, 0.05);
+  --hairline-dark: rgba(255, 255, 255, 0.1);
+}
+
+body {
+  background-color: var(--bg-light);
+  background-image: radial-gradient(var(--dot-light) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-attachment: fixed;
+  transition: background-color 0.2s ease;
+}
+
+body.dark {
+  background-color: var(--bg-dark);
+  background-image: radial-gradient(var(--dot-dark) 1px, transparent 1px);
+}
+
 @keyframes spin-slow {
     from {
         transform: rotate(0deg);

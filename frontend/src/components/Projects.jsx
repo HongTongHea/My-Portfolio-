@@ -201,7 +201,7 @@ export function Projects({ darkMode }) {
   const cancelRemove = () => setConfirmDialog({ open: false, id: null, title: "" });
 
   return (
-    <section id="projects" className={`pt-8 ${darkMode ? "bg-gray-900/95" : "bg-white"}`}>
+    <section id="projects" className="pt-8 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* ── Featured Projects ── */}
@@ -255,7 +255,7 @@ export function Projects({ darkMode }) {
               Graphic Design Artwork
             </h2>
             <button onClick={openUploadModal}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg ${darkMode ? "bg-indigo-600 hover:bg-indigo-500 text-white" : "bg-indigo-600 hover:bg-indigo-700 text-white"}`}>
+              className={`flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg ${darkMode ? "bg-indigo-600 hover:bg-indigo-500 text-white" : "bg-indigo-600 hover:bg-indigo-700 text-white"}`}>
               <Upload size={16} />
               Upload Image
             </button>

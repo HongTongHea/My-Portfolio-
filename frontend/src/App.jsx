@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import "./App.css";
 import { Navigation } from "./components/Navigation";
 import { Hero } from "./components/Hero";
 import { About } from "./components/About";
@@ -10,16 +11,15 @@ function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
+    document.documentElement.classList.toggle("dark", darkMode);
+    document.body.classList.toggle("dark", darkMode);
   }, [darkMode]);
+
+
 
   return (
     <div
-      className={`min-h-screen ${darkMode ? "dark bg-gray-900" : "bg-white"}`}
+      className={`min-h-screen ${darkMode ? "dark" : ""}`}
     >
       <Navigation
         darkMode={darkMode}

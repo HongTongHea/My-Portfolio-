@@ -45,7 +45,7 @@ ${form.message}`;
   const labelClasses = `block mb-2 text-sm font-medium ${darkMode ? "text-gray-300" : "text-gray-700"}`;
 
   return (
-    <section id="contact" className={`py-20 ${darkMode ? "bg-gray-900" : "bg-gray-50"}`}>
+    <section id="contact" className="relative overflow-hidden py-20">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading */}
         <div className="text-center mb-14">
