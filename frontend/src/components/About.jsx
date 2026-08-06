@@ -93,7 +93,7 @@ function Timeline({ items, darkMode }) {
 
 function SectionHeading({ darkMode, eyebrow, title, subtitle, action }) {
   return (
-    <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 mb-10">
+    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 mb-10">
       <div>
         <p className={`text-xs font-semibold tracking-[0.16em] uppercase mb-2 ${darkMode ? "text-indigo-400" : "text-indigo-600"}`}>
           {eyebrow}

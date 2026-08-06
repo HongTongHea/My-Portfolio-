@@ -44,18 +44,40 @@ ${form.message}`;
 
   const labelClasses = `block mb-2 text-sm font-medium ${darkMode ? "text-gray-300" : "text-gray-700"}`;
 
+
+  function SectionHeading({ darkMode, eyebrow, title, subtitle, action }) {
+    return (
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-center gap-5 mb-10">
+        <div>
+          <p className={`text-xs font-semibold tracking-[0.16em] uppercase mb-2 ${darkMode ? "text-indigo-400" : "text-indigo-600"}`}>
+            {eyebrow}
+          </p>
+          <h2 className={`text-2xl sm:text-3xl font-bold ${darkMode ? "text-white" : "text-gray-900"}`}>
+            {title}
+          </h2>
+          {subtitle && (
+            <p className={`mt-2 max-w-xl text-sm ${darkMode ? "text-gray-400" : "text-gray-500"}`}>
+              {subtitle}
+            </p>
+          )}
+        </div>
+        {action}
+      </div>
+    );
+  }
+
   return (
     <section id="contact" className="relative overflow-hidden py-20">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading */}
         <div className="text-center mb-14">
-          <h2 className={`text-3xl sm:text-4xl font-bold mb-3 ${darkMode ? "text-white" : "text-gray-900"}`}>
-            Let's Work Together
-          </h2>
-          <p className={`text-lg ${darkMode ? "text-gray-400" : "text-gray-600"}`}>
-            Get in touch to start your next project
-          </p>
+          <SectionHeading
+            darkMode={darkMode}
+            eyebrow=" Get in touch"
+            title="Let's Work Together"
+          />
         </div>
+
 
         {/* Social links */}
         <div className="flex flex-wrap justify-center gap-3 mb-14">
