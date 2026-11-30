@@ -4,6 +4,7 @@ import { MdDesignServices } from "react-icons/md";
 import Image1 from "../assets/image/image.png";
 import Image2 from "../assets/image/image 2.png";
 import Image3 from "../assets/image/imge3.png";
+import Image4 from "../assets/image/ChemSDS Website.png";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Cloudinary — image file storage
@@ -44,6 +45,13 @@ const webProjects = [
     description: "A comprehensive tutorial website offering courses on various subjects.",
     image: Image3,
     viewUrl: "https://website-tutor-rho.vercel.app/",
+  },
+  {
+    id: 4,
+    title: "ChemSDS Website",
+    description: "A chemical safety training and compliance management website for SDS solutions.",
+    image: Image4,
+    viewUrl: "https://chemsds.com/",
   },
 ];
 
