@@ -4,7 +4,8 @@ import { MdDesignServices } from "react-icons/md";
 import Image1 from "../assets/image/image.png";
 import Image2 from "../assets/image/image 2.png";
 import Image3 from "../assets/image/imge3.png";
-import Image4 from "../assets/image/ChemSDS Website.png";
+import ChemSDSImage from "../assets/image/ChemSDS Website.png";
+import FootwearImage from "../assets/image/footwear-sales-manage system.png";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Cloudinary — image file storage
@@ -23,6 +24,23 @@ const JSONBIN_BIN_ID = "69d873f4aaba882197e1d21b";   // e.g. "6643f2e4acd3cb34a8
 const JSONBIN_API_KEY = "$2a$10$TbTYC3O1xvdOXjR9aT8TLO08wrnEKSvqFnhc1.G8Orm689eQzvSoS";  // e.g. "$2a$10$abc123..."
 const JSONBIN_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`;
 // ─────────────────────────────────────────────────────────────────────────────
+
+const realProjects = [
+  {
+    id: 1,
+    title: "ChemSDS Website",
+    description: "A chemical safety training and compliance management website for SDS solutions.",
+    image: ChemSDSImage,
+    viewUrl: "https://chemsds.com/",
+  },
+  {
+    id: 2,
+    title: "Footwear Sales Management",
+    description: "A footwear sales and POS management system with live stock tracking and profit insights.",
+    image: FootwearImage,
+    viewUrl: "https://footwear-sales-manage.vercel.app/",
+  },
+];
 
 const webProjects = [
   {
@@ -45,13 +63,6 @@ const webProjects = [
     description: "A comprehensive tutorial website offering courses on various subjects.",
     image: Image3,
     viewUrl: "https://website-tutor-rho.vercel.app/",
-  },
-  {
-    id: 4,
-    title: "ChemSDS Website",
-    description: "A chemical safety training and compliance management website for SDS solutions.",
-    image: Image4,
-    viewUrl: "https://chemsds.com/",
   },
 ];
 
@@ -101,7 +112,7 @@ async function persistPosters(posters) {
 }
 // ─────────────────────────────────────────────────────────────────────────────
 
-// Small reusable section heading so all three sections share one rhythm.
+// Small reusable section heading so all sections share one rhythm.
 function SectionHeading({ darkMode, eyebrow, title, subtitle, action }) {
   return (
     <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 mb-10">
@@ -119,6 +130,47 @@ function SectionHeading({ darkMode, eyebrow, title, subtitle, action }) {
         )}
       </div>
       {action}
+    </div>
+  );
+}
+
+function ProjectCard({ darkMode, project, ctaLabel = "View live demo" }) {
+  return (
+    <div
+      className={`group flex flex-col rounded-2xl overflow-hidden border transition-all duration-300 hover:-translate-y-1 ${darkMode
+        ? "bg-gray-800/60 border-gray-700 hover:border-indigo-500/60 hover:shadow-xl hover:shadow-black/30"
+        : "bg-white border-gray-100 hover:border-indigo-200 hover:shadow-xl hover:shadow-gray-200/70"
+        }`}
+    >
+      <div className="relative overflow-hidden aspect-video">
+        <img
+          src={project.image}
+          alt={project.title}
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+      </div>
+
+      <div className="p-5 flex flex-col flex-1">
+        <h3 className={`text-lg font-bold mb-1.5 ${darkMode ? "text-white" : "text-gray-900"}`}>
+          {project.title}
+        </h3>
+        <p className={`text-sm leading-relaxed mb-5 flex-1 ${darkMode ? "text-gray-400" : "text-gray-600"}`}>
+          {project.description}
+        </p>
+
+        <a
+          href={project.viewUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`inline-flex items-center justify-between gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border transition-colors duration-200 ${darkMode
+            ? "border-gray-700 text-white hover:bg-indigo-600 hover:border-indigo-600"
+            : "border-gray-200 text-gray-800 hover:bg-indigo-600 hover:text-white hover:border-indigo-600"
+            }`}
+        >
+          <span>{ctaLabel}</span>
+          <ExternalLink size={15} />
+        </a>
+      </div>
     </div>
   );
 }
@@ -292,6 +344,26 @@ export function Projects({ darkMode }) {
 
         </div>
 
+        {/* ── Real Projects ── */}
+        <div className="mb-20">
+          <SectionHeading
+            darkMode={darkMode}
+            eyebrow="Production"
+            title="Real Projects"
+          />
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+            {realProjects.map((project) => (
+              <ProjectCard
+                key={project.id}
+                darkMode={darkMode}
+                project={project}
+                ctaLabel="Visit live site"
+              />
+            ))}
+          </div>
+        </div>
+
         {/* ── Web Dev Projects ── */}
         <div className="mb-20">
           <SectionHeading
@@ -302,43 +374,12 @@ export function Projects({ darkMode }) {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
             {webProjects.map((project) => (
-              <div
+              <ProjectCard
                 key={project.id}
-                className={`group flex flex-col rounded-2xl overflow-hidden border transition-all duration-300 hover:-translate-y-1 ${darkMode
-                  ? "bg-gray-800/60 border-gray-700 hover:border-indigo-500/60 hover:shadow-xl hover:shadow-black/30"
-                  : "bg-white border-gray-100 hover:border-indigo-200 hover:shadow-xl hover:shadow-gray-200/70"
-                  }`}
-              >
-                <div className="relative overflow-hidden aspect-video">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-
-                <div className="p-5 flex flex-col flex-1">
-                  <h3 className={`text-lg font-bold mb-1.5 ${darkMode ? "text-white" : "text-gray-900"}`}>
-                    {project.title}
-                  </h3>
-                  <p className={`text-sm leading-relaxed mb-5 flex-1 ${darkMode ? "text-gray-400" : "text-gray-600"}`}>
-                    {project.description}
-                  </p>
-
-                  <a
-                    href={project.viewUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`inline-flex items-center justify-between gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border transition-colors duration-200 ${darkMode
-                      ? "border-gray-700 text-white hover:bg-indigo-600 hover:border-indigo-600"
-                      : "border-gray-200 text-gray-800 hover:bg-indigo-600 hover:text-white hover:border-indigo-600"
-                      }`}
-                  >
-                    <span>View live demo</span>
-                    <ExternalLink size={15} />
-                  </a>
-                </div>
-              </div>
+                darkMode={darkMode}
+                project={project}
+                ctaLabel="View live demo"
+              />
             ))}
           </div>
         </div>
