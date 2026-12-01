@@ -6,6 +6,7 @@ import Image2 from "../assets/image/image 2.png";
 import Image3 from "../assets/image/imge3.png";
 import ChemSDSImage from "../assets/image/ChemSDS Website.png";
 import FootwearImage from "../assets/image/footwear-sales-manage system.png";
+import CafePOSImage from "../assets/image/Cafe Pos System.png";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Cloudinary — image file storage
@@ -39,6 +40,13 @@ const realProjects = [
     description: "A footwear sales and POS management system with live stock tracking and profit insights.",
     image: FootwearImage,
     viewUrl: "https://footwear-sales-manage.vercel.app/",
+  },
+  {
+    id: 3,
+    title: "Cafe POS System",
+    description: "A café and food POS management system with fast checkout, live stock tracking, and daily data insights.",
+    image: CafePOSImage,
+    viewUrl: "https://cafe-pos-system-self.vercel.app/",
   },
 ];
 
